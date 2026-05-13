@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Tetris - Config</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Base material symbols class setup */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom range slider styling for cross-browser consistency without JS */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 12px;
+            border-radius: 2px;
+            background: #38bdf8; /* primary-container */
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #3e484f; /* outline-variant */
+            border-radius: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee3e8",
+                        "on-primary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#004c69",
+                        "outline": "#87929a",
+                        "tertiary-container": "#f1a02b",
+                        "on-primary": "#00354a",
+                        "secondary-container": "#2f3aa3",
+                        "primary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-high": "#252b2e",
+                        "on-secondary": "#131e8c",
+                        "tertiary-fixed-dim": "#ffb960",
+                        "on-primary-container": "#004965",
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "secondary": "#bdc2ff",
+                        "inverse-on-surface": "#2c3135",
+                        "surface-container": "#1b2024",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#00668a",
+                        "surface-container-highest": "#303539",
+                        "surface": "#0f1418",
+                        "on-tertiary": "#472a00",
+                        "tertiary": "#ffc176",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-dim": "#0f1418",
+                        "primary": "#8ed5ff",
+                        "surface-container-low": "#171c20",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-surface-variant": "#bdc8d1",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "primary-container": "#38bdf8",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-secondary-container": "#a8afff",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary-container": "#613b00",
+                        "surface-tint": "#7bd0ff",
+                        "on-surface": "#dee3e8",
+                        "inverse-surface": "#dee3e8",
+                        "on-secondary-fixed": "#000767",
+                        "background": "#0f1418",
+                        "surface-variant": "#303539",
+                        "surface-bright": "#343a3e",
+                        "secondary-fixed": "#e0e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "hud-gap": "12px",
+                        "gutter-md": "16px",
+                        "grid-unit": "8px",
+                        "container-padding": "24px",
+                        "touch-target": "44px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "score-value": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "score-value": ["32px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-base text-body-base min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- JSON Component: TopAppBar -->
+<header class="flex justify-between items-center px-gutter-md h-touch-target w-full fixed top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter">NEON TETRIS</span>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-container transition-colors font-label-sm text-label-sm" href="#">Arena</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-container transition-colors font-label-sm text-label-sm" href="#">Leaderboard</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-container transition-colors font-label-sm text-label-sm" href="#">Training</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 duration-100 flex items-center justify-center h-touch-target w-touch-target">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 duration-100 flex items-center justify-center h-touch-target w-touch-target">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="Player Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8dU4F4z2LXUjrLMjBDX6nD_eHmf8RmRTR_ToMtHosaSoWjy7cqQ7DM3-Ta-KKWoz_sc1a17saIVi3yCKhpRHBZPb5NjiVVZQ6AtfxFCelWmv6HqlDZ18pXVsDBxp_kizKMXq0VtAs6JwuLwt_oSLbVCFfgiaBh2HwdXBQTvtHU8RaN-qc6cSOaH6MWrKjjPCNQkvASA-Ns0mJI4rXuJC_u04Nr13mZzVbtzQrAWCxR8CrEzPFDJ6fzdnrae4911NcHHXko0yeSXU"/>
+</div>
+</header>
+<!-- JSON Component: SideNavBar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col py-hud-gap bg-surface-container dark:bg-surface-container border-r border-outline-variant docked left-0 h-full w-64 pt-[calc(44px+12px)] z-40">
+<div class="px-6 pb-6 border-b border-outline-variant mb-4">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-DEFAULT border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlFBC1sVIMRw8zSTIZm1jthg1c6MRXQEzk0T0YbLi4m1TvsIwmbVQnwepWsZ0wJRrbSB86gYJddDys5n6yDius-a66gWkhXvgUskx2Eat5TEJgIxhUUZrFHpPr-a73i_5TLPHUz3IdDi55lAaD3kWiJ1Fk4MJWfmuFJEMHd5a7SM8JA8Z1AdiTY-Qaq6MJLmxIE46-8z1Ubc3o8jurgKyWH8gJMyX8WMKS7hfS59PBykgB_d7uyXlz-CiyOBLl0TBidfpzLwf9i1w"/>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface">PILOT_01</h3>
+<p class="font-label-sm text-[10px] text-on-surface-variant mt-1">Level 42 Elite</p>
+</div>
+</div>
+<button class="mt-4 w-full bg-primary-container text-on-primary-container font-label-sm text-label-sm h-touch-target flex items-center justify-center rounded-DEFAULT hover:bg-primary transition-colors active:opacity-80">
+                START GAME
+            </button>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors">videogame_asset</span>
+<span class="font-label-sm text-label-sm">Play</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors">leaderboard</span>
+<span class="font-label-sm text-label-sm">Stats</span>
+</a>
+<!-- Active State Navigation Link -->
+<a class="flex items-center gap-3 bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-xl mx-2 px-4 py-3 active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary-container transition-colors">help_outline</span>
+<span class="font-label-sm text-label-sm">Guide</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all rounded-xl group" href="#">
+<span class="material-symbols-outlined group-hover:text-error transition-colors">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-[68px] md:pl-64 pb-[80px] md:pb-0 bg-gradient-to-br from-surface to-surface-container-lowest">
+<div class="max-w-4xl mx-auto p-container-padding">
+<!-- Contextual Header -->
+<div class="flex items-center gap-4 mb-8">
+<button aria-label="Return to previous state" class="h-touch-target w-touch-target flex items-center justify-center bg-surface-container border border-outline-variant rounded-DEFAULT text-on-surface hover:text-primary-container hover:border-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">SYSTEM CONFIGURATION</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-1">ADJUST OPERATIONAL PARAMETERS</p>
+</div>
+</div>
+<!-- Bento Grid Settings Panels -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-grid-unit w-full">
+<!-- AUDIO CARD -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary-container opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<header class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-tertiary-container text-sm">volume_up</span>
+<h2 class="font-label-sm text-label-sm text-tertiary-container tracking-widest">AUDIO MATRIX</h2>
+</header>
+<div class="space-y-6">
+<!-- Master Volume -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">MASTER OUTPUT</label>
+<span class="font-score-value text-[16px] text-tertiary-fixed">85%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="85"/>
+</div>
+<!-- Music Volume -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">SYNTH TRACK</label>
+<span class="font-score-value text-[16px] text-tertiary-fixed">60%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="60"/>
+</div>
+<!-- SFX Volume -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">TELEMETRY SFX</label>
+<span class="font-score-value text-[16px] text-tertiary-fixed">100%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="100"/>
+</div>
+</div>
+</section>
+<div class="flex flex-col gap-grid-unit">
+<!-- GAMEPLAY CARD -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-6 relative overflow-hidden group flex-1">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<header class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary-container text-sm">speed</span>
+<h2 class="font-label-sm text-label-sm text-primary-container tracking-widest">DIFFICULTY PROTOCOLS</h2>
+</header>
+<!-- Starting Level -->
+<div class="flex items-center justify-between">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface block">STARTING TIER</label>
+<span class="text-[10px] text-on-surface-variant">Initial drop velocity</span>
+</div>
+<div class="flex items-center bg-surface-container-highest border border-outline-variant rounded-DEFAULT">
+<button class="h-10 w-10 flex items-center justify-center text-on-surface hover:text-primary-container active:bg-surface-variant transition-colors rounded-l-DEFAULT">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="w-12 text-center font-score-value text-[20px] text-primary-fixed border-x border-outline-variant leading-10">
+                                    05
+                                </div>
+<button class="h-10 w-10 flex items-center justify-center text-on-surface hover:text-primary-container active:bg-surface-variant transition-colors rounded-r-DEFAULT">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Speed Scaling -->
+<div class="flex flex-col gap-3">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface block">VELOCITY CURVE</label>
+<span class="text-[10px] text-on-surface-variant">Acceleration per line clear</span>
+</div>
+<div class="grid grid-cols-3 gap-1 bg-surface-container-highest p-1 rounded-DEFAULT border border-outline-variant">
+<button class="py-2 px-2 text-center font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface rounded-sm transition-colors">LINEAR</button>
+<button class="py-2 px-2 text-center font-label-sm text-label-sm bg-primary-container text-on-primary-container shadow-[0_0_8px_rgba(56,189,248,0.4)] rounded-sm transition-all">EXPONENTIAL</button>
+<button class="py-2 px-2 text-center font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface rounded-sm transition-colors">SUDDEN DEATH</button>
+</div>
+</div>
+</section>
+<!-- CONTROLS CARD -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-6 relative overflow-hidden group flex-1">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-container opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<header class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-secondary-container text-sm">tune</span>
+<h2 class="font-label-sm text-label-sm text-secondary-fixed-dim tracking-widest">INPUT HARDWARE</h2>
+</header>
+<!-- Sensitivity -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface">DAS DELAY (Auto-Shift)</label>
+<span class="font-score-value text-[16px] text-secondary-fixed-dim">133ms</span>
+</div>
+<input class="w-full" max="300" min="50" style="--tw-accent: #bdc2ff;" type="range" value="133"/>
+</div>
+<!-- Ghost Piece Toggle -->
+<div class="flex items-center justify-between pt-2">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface block">HOLOGRAPHIC PREVIEW</label>
+<span class="text-[10px] text-on-surface-variant">Display ghost piece at drop location</span>
+</div>
+<!-- Custom Toggle Switch -->
+<div class="w-14 h-7 bg-primary-container rounded-full relative cursor-pointer shadow-[0_0_8px_rgba(56,189,248,0.3)]">
+<div class="absolute top-[2px] right-[2px] w-[24px] h-[24px] bg-on-primary-container rounded-full shadow-sm"></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- JSON Component: BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-hud-gap py-2 md:hidden bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant shadow-lg rounded-t-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="font-label-sm text-label-sm">Game</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">emoji_events</span>
+<span class="font-label-sm text-label-sm">Rank</span>
+</a>
+<!-- Active State Navigation Link -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">tune</span>
+<span class="font-label-sm text-label-sm">Config</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">info</span>
+<span class="font-label-sm text-label-sm">Info</span>
+</a>
+</nav>
+</body></html>

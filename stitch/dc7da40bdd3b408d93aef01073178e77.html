@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Controls &amp; Guide - Neon Tetris</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee3e8",
+                        "on-primary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#004c69",
+                        "outline": "#87929a",
+                        "tertiary-container": "#f1a02b",
+                        "on-primary": "#00354a",
+                        "secondary-container": "#2f3aa3",
+                        "primary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-high": "#252b2e",
+                        "on-secondary": "#131e8c",
+                        "tertiary-fixed-dim": "#ffb960",
+                        "on-primary-container": "#004965",
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "secondary": "#bdc2ff",
+                        "inverse-on-surface": "#2c3135",
+                        "surface-container": "#1b2024",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#00668a",
+                        "surface-container-highest": "#303539",
+                        "surface": "#0f1418",
+                        "on-tertiary": "#472a00",
+                        "tertiary": "#ffc176",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-dim": "#0f1418",
+                        "primary": "#8ed5ff",
+                        "surface-container-low": "#171c20",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-surface-variant": "#bdc8d1",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "primary-container": "#38bdf8",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-secondary-container": "#a8afff",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary-container": "#613b00",
+                        "surface-tint": "#7bd0ff",
+                        "on-surface": "#dee3e8",
+                        "inverse-surface": "#dee3e8",
+                        "on-secondary-fixed": "#000767",
+                        "background": "#0f1418",
+                        "surface-variant": "#303539",
+                        "surface-bright": "#343a3e",
+                        "secondary-fixed": "#e0e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "hud-gap": "12px",
+                        "gutter-md": "16px",
+                        "grid-unit": "8px",
+                        "container-padding": "24px",
+                        "touch-target": "44px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "score-value": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "score-value": ["32px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for HUD panels */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1418; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3e484f; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #87929a; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased flex flex-col h-screen overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center px-gutter-md h-touch-target w-full fixed top-0 z-50 docked full-width top-0 border-b border-outline-variant dark:border-outline-variant flat no shadows">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary tracking-tighter">NEON TETRIS</span>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<!-- Navigation Links: Arena, Leaderboard, Training (None active for this context) -->
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-container transition-colors uppercase tracking-widest" href="#">Arena</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-container transition-colors uppercase tracking-widest" href="#">Leaderboard</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary-container dark:hover:text-primary-container transition-colors uppercase tracking-widest" href="#">Training</a>
+</nav>
+<div class="flex items-center gap-3">
+<button aria-label="settings" class="text-on-surface-variant hover:text-primary-container transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+<button aria-label="help" class="text-primary hover:text-primary-container transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant bg-surface-container">
+<span class="material-symbols-outlined text-xl">help</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 pt-touch-target h-full w-full">
+<!-- SideNavBar (Desktop) -->
+<aside class="bg-surface-container dark:bg-surface-container font-body-base text-body-base docked left-0 h-full w-64 border-r border-outline-variant flat no shadows fixed left-0 top-touch-target hidden md:flex flex-col py-hud-gap z-40">
+<div class="px-container-padding pb-6 mb-4 border-b border-outline-variant flex flex-col gap-2">
+<div class="w-12 h-12 rounded-full bg-secondary-container border-2 border-primary flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-secondary-container">person</span>
+</div>
+<div>
+<h2 class="font-headline-md text-primary text-sm uppercase tracking-wider">PILOT_01</h2>
+<p class="font-label-sm text-on-surface-variant text-xs">Level 42 Elite</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-2">
+<!-- Play -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 rounded-xl hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">videogame_asset</span>
+<span class="font-label-sm tracking-wider uppercase">Play</span>
+</a>
+<!-- Stats -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 rounded-xl hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-sm tracking-wider uppercase">Stats</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant mx-2 px-4 py-3 rounded-xl hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm tracking-wider uppercase">Settings</span>
+</a>
+<!-- Guide (ACTIVE) -->
+<a class="flex items-center gap-3 bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-xl mx-2 px-4 py-3 opacity-80 scale-95 duration-100" href="#">
+<span class="material-symbols-outlined fill">help_outline</span>
+<span class="font-label-sm tracking-wider uppercase">Guide</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pb-4 flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary font-label-sm tracking-widest uppercase py-3 rounded-DEFAULT hover:bg-primary-container transition-colors shadow-[0_0_10px_rgba(56,189,248,0.3)]">
+                    START GAME
+                </button>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="font-label-sm text-xs tracking-wider uppercase">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full md:pl-64 pb-20 md:pb-0 overflow-y-auto">
+<div class="p-container-padding max-w-7xl mx-auto space-y-grid-unit">
+<header class="mb-8 border-l-4 border-primary pl-4">
+<h1 class="font-display-lg text-display-lg text-on-surface uppercase tracking-tight">System Manual</h1>
+<p class="font-body-base text-on-surface-variant mt-2">Operational guidelines, interface mapping, and scoring metrics for optimal performance.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+<!-- Diagram / Visual (Large Span) -->
+<div class="md:col-span-8 bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent"></div>
+<h3 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sports_esports</span>
+                            Hardware Mapping
+                        </h3>
+<div class="w-full h-64 rounded-lg bg-surface-variant border border-outline-variant/50 flex items-center justify-center overflow-hidden relative">
+<!-- Image Placeholder -->
+<img alt="Controller layout diagram" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700" data-alt="A highly stylized, isometric digital rendering of an arcade stick controller against a deep obsidian #0F172A background. The controller is matte dark grey with a glowing neon cyan (#38bdf8) border tracing its edges. The buttons and joystick emit a subtle, high-tech blue inner glow, contrasting sharply with the void-like dark background. The scene is illuminated by dramatic, high-contrast studio lighting typical of professional gaming hardware photography, maintaining a surgical and precise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaohW8DxmyU_MSwuF_zA91NIO6zZcQhCcgT6dZDqbnl8Oo4tsw97TRmYNWLF6OGGntnJWiP6IkEFvD8dBej8CTP0B_5VLSTS9meutHzmE8miUQUhP612dNr5l7Hrw8xuT2JJo-GxZ61eZJzCKuKiYI6S1QRKPA0FhWwD3xJiHMHLoY8WLTq90qck8070L21-VcyfA6e2M0PiKJh-yDt_9pEwRCApY6mK45nRlXly7Q4NFP_kw5wJ1637ykvQy8lPPdkou_ieWwB2E"/>
+<!-- Overlay UI elements simulating annotations -->
+<div class="absolute inset-0 p-4 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-[10px] text-primary bg-background/80 px-2 py-1 rounded border border-primary/30">DIRECTIONAL INPUT</span>
+</div>
+<div class="absolute bottom-1/3 right-1/4 flex items-center gap-2">
+<span class="font-label-sm text-[10px] text-tertiary bg-background/80 px-2 py-1 rounded border border-tertiary/30">ROTATION MATRIX</span>
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Scoring Rules (Side Panel) -->
+<div class="md:col-span-4 bg-surface-container border border-outline-variant rounded-xl p-6 relative">
+<h3 class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">military_tech</span>
+                            Yield Metrics
+                        </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<span class="font-body-base text-on-surface">Single Clear</span>
+<span class="font-score-value text-xl text-primary">100</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<span class="font-body-base text-on-surface">Double Clear</span>
+<span class="font-score-value text-xl text-primary">300</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<span class="font-body-base text-on-surface">Triple Clear</span>
+<span class="font-score-value text-xl text-primary">500</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2 bg-surface-variant/30 -mx-2 px-2 py-1 rounded">
+<span class="font-body-base text-tertiary font-bold">Tetris (4 Lines)</span>
+<span class="font-score-value text-xl text-tertiary">800</span>
+</div>
+<div class="flex justify-between items-center pt-1">
+<span class="font-body-base text-error font-bold flex items-center gap-1">
+                                    Back-to-Back <span class="material-symbols-outlined text-xs">local_fire_department</span>
+</span>
+<span class="font-score-value text-xl text-error">+50%</span>
+</div>
+<div class="mt-4 p-3 bg-surface-variant border-l-2 border-outline text-sm text-on-surface-variant">
+                                T-Spins multiply base yield significantly based on current level multiplier.
+                            </div>
+</div>
+</div>
+<!-- Keyboard Controls -->
+<div class="md:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-6">
+<h3 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">keyboard</span>
+                            Terminal Inputs
+                        </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Movement -->
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="flex gap-1">
+<kbd class="bg-surface border-b-2 border-outline text-on-surface px-2 py-1 rounded font-label-sm min-w-[28px] text-center shadow-sm">←</kbd>
+<kbd class="bg-surface border-b-2 border-outline text-on-surface px-2 py-1 rounded font-label-sm min-w-[28px] text-center shadow-sm">→</kbd>
+</div>
+<span class="text-sm text-on-surface-variant">Shift Lateral</span>
+</div>
+<div class="flex items-center gap-3">
+<kbd class="bg-surface border-b-2 border-outline text-on-surface px-2 py-1 rounded font-label-sm min-w-[28px] text-center shadow-sm">↓</kbd>
+<span class="text-sm text-on-surface-variant">Soft Drop (1G)</span>
+</div>
+<div class="flex items-center gap-3">
+<kbd class="bg-surface border-b-2 border-primary text-on-surface px-4 py-1 rounded font-label-sm text-center shadow-sm text-primary">SPACE</kbd>
+<span class="text-sm text-on-surface-variant">Hard Drop</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<kbd class="bg-surface border-b-2 border-outline text-on-surface px-2 py-1 rounded font-label-sm min-w-[28px] text-center shadow-sm">↑</kbd>
+<span class="text-sm text-on-surface-variant">Rotate Right (CW)</span>
+</div>
+<div class="flex items-center gap-3">
+<kbd class="bg-surface border-b-2 border-outline text-on-surface px-2 py-1 rounded font-label-sm min-w-[28px] text-center shadow-sm">Z</kbd>
+<span class="text-sm text-on-surface-variant">Rotate Left (CCW)</span>
+</div>
+<div class="flex items-center gap-3">
+<kbd class="bg-surface border-b-2 border-tertiary text-on-surface px-3 py-1 rounded font-label-sm text-center shadow-sm text-tertiary">SHIFT</kbd>
+<span class="text-sm text-on-surface-variant">Hold Entity</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Gestures -->
+<div class="md:col-span-6 bg-surface-container border border-outline-variant rounded-xl p-6">
+<h3 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">touch_app</span>
+                            Tactile Interface
+                        </h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center p-4 bg-surface rounded-lg border border-outline-variant/30 text-center gap-2 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary">swipe_left</span>
+<span class="font-label-sm text-xs uppercase">Swipe L/R</span>
+<span class="text-xs text-on-surface-variant">Move Entity</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface rounded-lg border border-outline-variant/30 text-center gap-2 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary">swipe_down</span>
+<span class="font-label-sm text-xs uppercase">Swipe Down</span>
+<span class="text-xs text-on-surface-variant">Hard Drop</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface rounded-lg border border-outline-variant/30 text-center gap-2 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-3xl text-tertiary">touch_app</span>
+<span class="font-label-sm text-xs uppercase">Tap Canvas</span>
+<span class="text-xs text-on-surface-variant">Rotate (CW)</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface rounded-lg border border-outline-variant/30 text-center gap-2 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-3xl text-tertiary">swipe_up</span>
+<span class="font-label-sm text-xs uppercase">Swipe Up</span>
+<span class="text-xs text-on-surface-variant">Hold Entity</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-hud-gap py-2 md:hidden bg-surface-container-low dark:bg-surface-container-low font-label-sm text-label-sm docked full-width bottom-0 rounded-t-full border-t border-outline-variant shadow-lg">
+<!-- Game -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="uppercase tracking-widest text-[10px]">Game</span>
+</a>
+<!-- Rank -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">emoji_events</span>
+<span class="uppercase tracking-widest text-[10px]">Rank</span>
+</a>
+<!-- Config -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">tune</span>
+<span class="uppercase tracking-widest text-[10px]">Config</span>
+</a>
+<!-- Info (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined fill mb-1">info</span>
+<span class="uppercase tracking-widest text-[10px]">Info</span>
+</a>
+</nav>
+</body></html>

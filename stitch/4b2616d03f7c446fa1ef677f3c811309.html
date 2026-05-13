@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Tetris - Game Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee3e8",
+                        "on-primary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#004c69",
+                        "outline": "#87929a",
+                        "tertiary-container": "#f1a02b",
+                        "on-primary": "#00354a",
+                        "secondary-container": "#2f3aa3",
+                        "primary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-high": "#252b2e",
+                        "on-secondary": "#131e8c",
+                        "tertiary-fixed-dim": "#ffb960",
+                        "on-primary-container": "#004965",
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "secondary": "#bdc2ff",
+                        "inverse-on-surface": "#2c3135",
+                        "surface-container": "#1b2024",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#00668a",
+                        "surface-container-highest": "#303539",
+                        "surface": "#0f1418",
+                        "on-tertiary": "#472a00",
+                        "tertiary": "#ffc176",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-dim": "#0f1418",
+                        "primary": "#8ed5ff",
+                        "surface-container-low": "#171c20",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-surface-variant": "#bdc8d1",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "primary-container": "#38bdf8",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-secondary-container": "#a8afff",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary-container": "#613b00",
+                        "surface-tint": "#7bd0ff",
+                        "on-surface": "#dee3e8",
+                        "inverse-surface": "#dee3e8",
+                        "on-secondary-fixed": "#000767",
+                        "background": "#0f1418",
+                        "surface-variant": "#303539",
+                        "surface-bright": "#343a3e",
+                        "secondary-fixed": "#e0e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "hud-gap": "12px",
+                        "gutter-md": "16px",
+                        "grid-unit": "8px",
+                        "container-padding": "24px",
+                        "touch-target": "44px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "score-value": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "score-value": ["32px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Specific Tetromino Colors (Simulated for UI mockup, high contrast neon) */
+        .tetro-i { background-color: #38bdf8; border: 2px solid #7bd0ff; }
+        .tetro-o { background-color: #f1a02b; border: 2px solid #ffb960; }
+        .tetro-t { background-color: #bdc2ff; border: 2px solid #e0e0ff; }
+        .tetro-empty { background-color: transparent; border: 1px solid #303539; }
+
+        /* Game Board Grid Setup */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(20, 1fr);
+            gap: 1px;
+            background-color: #303539; /* Grid line color */
+            padding: 1px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-base h-screen overflow-hidden flex flex-col md:flex-row">
+<!-- Top App Bar (Mobile & Desktop) -->
+<header class="flex justify-between items-center px-gutter-md h-touch-target w-full fixed top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter">NEON TETRIS</span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex gap-6 h-full items-end">
+<a class="text-primary dark:text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm uppercase hover:text-primary-container transition-colors" href="#">Arena</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant pb-1 font-label-sm text-label-sm uppercase hover:text-primary-container transition-colors" href="#">Leaderboard</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant pb-1 font-label-sm text-label-sm uppercase hover:text-primary-container transition-colors" href="#">Training</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 duration-100 flex items-center justify-center h-touch-target w-touch-target">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors active:scale-95 duration-100 flex items-center justify-center h-touch-target w-touch-target">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<!-- Side Nav Bar (Desktop) - Suppressed for focus, but structurally present as per rules, collapsed for game focus -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col py-hud-gap bg-surface-container border-r border-outline-variant w-64 pt-16 z-40 transform -translate-x-full lg:translate-x-0 transition-transform">
+<div class="px-6 py-4 flex flex-col gap-1 border-b border-outline-variant pb-6 mb-4">
+<h2 class="font-headline-md text-primary truncate">PILOT_01</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Level 42 Elite</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container rounded-xl mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="font-label-sm text-label-sm uppercase">Play</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-sm text-label-sm uppercase">Stats</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm uppercase">Settings</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-label-sm text-label-sm uppercase">Guide</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4 pb-2">
+<a class="flex items-center gap-4 text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm uppercase">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Game Canvas -->
+<main class="flex-1 w-full pt-[60px] pb-[80px] md:pb-0 lg:ml-64 flex flex-col items-center justify-center relative bg-surface-dim overflow-y-auto overflow-x-hidden p-container-padding">
+<!-- Game Container Setup: Left HUD, Center Board, Right HUD -->
+<div class="flex flex-col md:flex-row gap-gutter-md items-start justify-center w-full max-w-[900px] mt-4">
+<!-- Left HUD Panel: HOLD -->
+<div class="flex flex-row md:flex-col gap-hud-gap w-full md:w-32 order-2 md:order-1 justify-center md:justify-start">
+<div class="bg-surface-container p-4 border border-outline-variant rounded-DEFAULT w-32 aspect-square flex flex-col items-center justify-center relative">
+<span class="absolute top-2 left-2 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">HOLD</span>
+<!-- Hold Piece Preview (e.g., 'O' piece) -->
+<div class="grid grid-cols-4 grid-rows-4 gap-1 w-20 h-20 mt-4">
+<div class="tetro-empty"></div><div class="tetro-o"></div><div class="tetro-o"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-o"></div><div class="tetro-o"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+</div>
+</div>
+<!-- Desktop Game Controls Hints -->
+<div class="hidden md:flex flex-col gap-2 mt-auto pt-8">
+<button class="bg-surface-variant text-on-surface px-4 py-2 rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">pause</span> PAUSE (Esc)
+                    </button>
+<button class="bg-surface-variant text-on-surface px-4 py-2 rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">refresh</span> RESTART (R)
+                    </button>
+</div>
+</div>
+<!-- Central Game Board -->
+<div class="bg-surface-container border border-outline-variant p-2 rounded-DEFAULT order-1 md:order-2 w-full max-w-[300px] mx-auto md:mx-0 flex-shrink-0 shadow-lg relative">
+<!-- Inner Glow for active playfield vibe -->
+<div class="absolute inset-0 ring-1 ring-inset ring-outline-variant opacity-50 pointer-events-none rounded-DEFAULT"></div>
+<div class="game-grid aspect-[1/2] w-full bg-surface-lowest">
+<!-- Simulated Board State (Partial for visual) -->
+<!-- Rows 1-17 Empty -->
+<!-- Generated via repeating empty divs to save space in code, representing grid -->
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<!-- Active Piece Falling ('T' piece) -->
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-t"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-t"></div><div class="tetro-t"></div><div class="tetro-t"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<!-- More Empty -->
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<!-- Bottom Stacked Pieces -->
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-i"></div><div class="tetro-i"></div><div class="tetro-i"></div><div class="tetro-i"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-o"></div><div class="tetro-o"></div><div class="tetro-empty"></div><div class="tetro-t"></div><div class="tetro-t"></div><div class="tetro-t"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-i"></div><div class="tetro-i"></div><div class="tetro-o"></div><div class="tetro-o"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-t"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+</div>
+</div>
+<!-- Right HUD Panel: Data -->
+<div class="flex flex-row md:flex-col gap-hud-gap w-full md:w-32 order-3 justify-center md:justify-start flex-wrap">
+<!-- NEXT Preview -->
+<div class="bg-surface-container p-4 border border-outline-variant rounded-DEFAULT w-32 aspect-square flex flex-col items-center justify-center relative">
+<span class="absolute top-2 left-2 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">NEXT</span>
+<!-- Next Piece (e.g., 'I' piece) -->
+<div class="grid grid-cols-4 grid-rows-4 gap-1 w-20 h-20 mt-4">
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-i"></div><div class="tetro-i"></div><div class="tetro-i"></div><div class="tetro-i"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+<div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div><div class="tetro-empty"></div>
+</div>
+</div>
+<!-- SCORE Panel -->
+<div class="bg-surface-container p-3 border border-outline-variant rounded-DEFAULT w-32 flex flex-col items-start justify-center text-left">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">SCORE</span>
+<span class="font-score-value text-score-value text-primary w-full tracking-wider">04200</span>
+</div>
+<!-- LEVEL Panel -->
+<div class="bg-surface-container p-3 border border-outline-variant rounded-DEFAULT w-32 flex flex-col items-start justify-center text-left">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">LEVEL</span>
+<span class="font-score-value text-score-value text-tertiary w-full">04</span>
+</div>
+<!-- LINES Panel -->
+<div class="bg-surface-container p-3 border border-outline-variant rounded-DEFAULT w-32 flex flex-col items-start justify-center text-left">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">LINES</span>
+<span class="font-score-value text-score-value text-on-surface w-full">12</span>
+</div>
+</div>
+</div>
+<!-- Mobile On-Screen Controls (Visible on desktop for testing as requested, normally md:hidden) -->
+<div class="w-full max-w-[500px] mt-8 flex flex-row justify-between items-center px-4 md:opacity-50">
+<!-- D-Pad -->
+<div class="grid grid-cols-3 grid-rows-3 gap-2 w-[150px] h-[150px]">
+<div></div>
+<button class="bg-surface-variant/80 border border-outline-variant rounded-lg flex items-center justify-center active:bg-surface-bright active:scale-95 transition-all text-on-surface h-touch-target">
+<span class="material-symbols-outlined" data-icon="keyboard_arrow_up">keyboard_arrow_up</span>
+</button>
+<div></div>
+<button class="bg-surface-variant/80 border border-outline-variant rounded-lg flex items-center justify-center active:bg-surface-bright active:scale-95 transition-all text-on-surface h-touch-target">
+<span class="material-symbols-outlined" data-icon="keyboard_arrow_left">keyboard_arrow_left</span>
+</button>
+<button class="bg-surface-variant/80 border border-outline-variant rounded-lg flex items-center justify-center active:bg-surface-bright active:scale-95 transition-all text-on-surface h-touch-target">
+<span class="material-symbols-outlined" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+<button class="bg-surface-variant/80 border border-outline-variant rounded-lg flex items-center justify-center active:bg-surface-bright active:scale-95 transition-all text-on-surface h-touch-target">
+<span class="material-symbols-outlined" data-icon="keyboard_arrow_right">keyboard_arrow_right</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-4 items-end h-[150px] pb-4">
+<button class="w-16 h-16 rounded-full bg-secondary-container/80 text-on-secondary-container border border-secondary flex items-center justify-center active:scale-90 transition-transform shadow-[0_0_15px_rgba(47,58,163,0.5)]">
+<span class="material-symbols-outlined text-[32px]" data-icon="rotate_left">rotate_left</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-primary-container text-on-primary-container border border-primary flex items-center justify-center active:scale-90 transition-transform shadow-[0_0_20px_rgba(56,189,248,0.6)] mb-4">
+<span class="material-symbols-outlined text-[40px]" data-icon="rotate_right">rotate_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile) - Suppressed for Focus, but keeping shell for structural compliance if screen size shrinks -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-hud-gap py-2 md:hidden bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant shadow-lg rounded-t-full pb-safe">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm text-label-sm">Game</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+<span class="font-label-sm text-label-sm">Rank</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="font-label-sm text-label-sm">Config</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span class="font-label-sm text-label-sm">Info</span>
+</a>
+</nav>
+<script>
+        // Placeholder for window.app state bridge as requested
+        window.app = {
+            state: {
+                score: 4200,
+                level: 4,
+                lines: 12,
+                isPaused: false
+            },
+            pause: function() { console.log('Pause triggered'); },
+            restart: function() { console.log('Restart triggered'); }
+        };
+    </script>
+</body></html>

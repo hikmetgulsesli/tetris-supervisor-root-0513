@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pause Overlay - NEON TETRIS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee3e8",
+                        "on-primary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#004c69",
+                        "outline": "#87929a",
+                        "tertiary-container": "#f1a02b",
+                        "on-primary": "#00354a",
+                        "secondary-container": "#2f3aa3",
+                        "primary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-high": "#252b2e",
+                        "on-secondary": "#131e8c",
+                        "tertiary-fixed-dim": "#ffb960",
+                        "on-primary-container": "#004965",
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "secondary": "#bdc2ff",
+                        "inverse-on-surface": "#2c3135",
+                        "surface-container": "#1b2024",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#00668a",
+                        "surface-container-highest": "#303539",
+                        "surface": "#0f1418",
+                        "on-tertiary": "#472a00",
+                        "tertiary": "#ffc176",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-dim": "#0f1418",
+                        "primary": "#8ed5ff",
+                        "surface-container-low": "#171c20",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-surface-variant": "#bdc8d1",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "primary-container": "#38bdf8",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-secondary-container": "#a8afff",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary-container": "#613b00",
+                        "surface-tint": "#7bd0ff",
+                        "on-surface": "#dee3e8",
+                        "inverse-surface": "#dee3e8",
+                        "on-secondary-fixed": "#000767",
+                        "background": "#0f1418",
+                        "surface-variant": "#303539",
+                        "surface-bright": "#343a3e",
+                        "secondary-fixed": "#e0e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "hud-gap": "12px",
+                        "gutter-md": "16px",
+                        "grid-unit": "8px",
+                        "container-padding": "24px",
+                        "touch-target": "44px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "score-value": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "score-value": ["32px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0F172A; /* Level 0 Background */
+            color: #dee3e8; /* on-background */
+        }
+        
+        /* Simulated game board background for context */
+        .mock-game-background {
+            background-image: 
+                linear-gradient(to right, #111827 1px, transparent 1px),
+                linear-gradient(to bottom, #111827 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: center;
+        }
+
+        .tetromino-mock-1 { background-color: #38bdf8; border: 2px solid #7bd0ff; }
+        .tetromino-mock-2 { background-color: #f1a02b; border: 2px solid #ffc176; }
+        .tetromino-mock-3 { background-color: #2f3aa3; border: 2px solid #a8afff; }
+    </style>
+</head>
+<body class="font-body-base text-body-base antialiased h-screen w-screen overflow-hidden relative">
+<!-- Mock Game Board (Background Context) -->
+<div class="absolute inset-0 mock-game-background opacity-40 z-0">
+<!-- Center Grid Area -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md h-3/4 border border-outline-variant bg-surface-container rounded z-0 flex flex-col justify-end p-2 opacity-50">
+<!-- Simulated Blocks -->
+<div class="grid grid-cols-10 gap-px h-full mt-auto" style="grid-template-rows: repeat(20, minmax(0, 1fr));">
+<!-- Random scattered blocks at bottom to look like a game in progress -->
+<div class="col-start-3 row-start-18 tetromino-mock-1 w-full h-full"></div>
+<div class="col-start-4 row-start-18 tetromino-mock-1 w-full h-full"></div>
+<div class="col-start-5 row-start-18 tetromino-mock-1 w-full h-full"></div>
+<div class="col-start-4 row-start-17 tetromino-mock-1 w-full h-full"></div>
+<div class="col-start-1 row-start-20 tetromino-mock-2 w-full h-full"></div>
+<div class="col-start-2 row-start-20 tetromino-mock-2 w-full h-full"></div>
+<div class="col-start-1 row-start-19 tetromino-mock-2 w-full h-full"></div>
+<div class="col-start-2 row-start-19 tetromino-mock-2 w-full h-full"></div>
+<div class="col-start-8 row-start-20 tetromino-mock-3 w-full h-full"></div>
+<div class="col-start-9 row-start-20 tetromino-mock-3 w-full h-full"></div>
+<div class="col-start-10 row-start-20 tetromino-mock-3 w-full h-full"></div>
+<div class="col-start-10 row-start-19 tetromino-mock-3 w-full h-full"></div>
+</div>
+</div>
+</div>
+<!-- Pause Overlay Modal - Level 3 (Modals/Overlays) -->
+<!-- 60% opacity blur of the background is used to maintain context while bringing the UI foreground into sharp focus. -->
+<div class="absolute inset-0 bg-surface/60 backdrop-blur-md z-50 flex flex-col items-center justify-center p-container-padding">
+<!-- Modal Container -->
+<div class="w-full max-w-sm flex flex-col items-center gap-8">
+<!-- Header -->
+<div class="text-center">
+<h1 class="font-display-lg text-display-lg text-primary tracking-widest drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]">PAUSED</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2 uppercase tracking-widest">Game Loop Halted</p>
+</div>
+<!-- Action Buttons Container -->
+<div class="w-full flex flex-col gap-4 mt-4">
+<!-- Resume Button (Primary) -->
+<button class="group relative w-full h-touch-target bg-primary-container text-on-primary-container border border-primary-fixed-dim rounded flex items-center justify-center gap-3 hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Resume</span>
+<!-- Inner glow effect indicator -->
+<div class="absolute inset-0 border-2 border-white/20 rounded pointer-events-none mix-blend-overlay"></div>
+</button>
+<!-- Restart Game Button -->
+<button class="w-full h-touch-target bg-surface-variant text-on-surface border border-outline-variant rounded flex items-center justify-center gap-3 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">replay</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Restart Game</span>
+</button>
+<!-- Settings Button -->
+<button class="w-full h-touch-target bg-surface-variant text-on-surface border border-outline-variant rounded flex items-center justify-center gap-3 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Settings</span>
+</button>
+<!-- Divider -->
+<div class="w-full h-px bg-outline-variant my-2"></div>
+<!-- Exit Button (Destructive/Secondary) -->
+<button class="w-full h-touch-target bg-surface-container border border-outline-variant text-on-surface-variant rounded flex items-center justify-center gap-3 hover:bg-surface-container-high hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Exit to Main Menu</span>
+</button>
+</div>
+<!-- Current Session Stats Summary (Optional HUD element in Pause) -->
+<div class="mt-8 w-full border border-outline-variant bg-surface-container p-4 rounded flex justify-between items-center opacity-80">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Current Score</span>
+<span class="font-score-value text-score-value text-tertiary">042,850</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Time</span>
+<span class="font-body-base text-body-base text-on-surface font-mono">12:45</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>
